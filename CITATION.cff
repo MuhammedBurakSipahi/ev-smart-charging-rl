@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "EV Smart Charging with Reinforcement Learning"
+type: software
+authors:
+  - family-names: "Sipahi"
+    given-names: "Muhammed Burak"
+    affiliation: "Yildiz Technical University"
+repository-code: "https://github.com/MuhammedBurakSipahi/ev-smart-charging-rl"
+license: GPL-3.0-only
+keywords:
+  - reinforcement learning
+  - electric vehicles
+  - smart charging
+  - energy arbitrage
+  - PPO
+  - battery degradation
