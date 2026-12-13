@@ -1,5 +1,6 @@
 # EV smart charging and energy arbitrage with PPO
 
+[![Benchmark checks](https://github.com/MuhammedBurakSipahi/ev-smart-charging-rl/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MuhammedBurakSipahi/ev-smart-charging-rl/actions/workflows/tests.yml)
 [![License GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
 [![Stable-Baselines3 2.7.1](https://img.shields.io/badge/Stable--Baselines3-2.7.1-26547c)](requirements.txt)
 [![100 paired synthetic days](https://img.shields.io/badge/paired%20synthetic%20days-100-14786b)](results/summary.json)
