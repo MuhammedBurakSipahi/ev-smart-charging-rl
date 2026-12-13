@@ -1,0 +1,60 @@
+{
+  "training_seed": 42,
+  "requested_steps": 1000000,
+  "actual_steps": 1000080,
+  "scenarios": 100,
+  "PPO": {
+    "cash_flow": {
+      "mean": 68.92003823022553,
+      "std": 19.00806245768788
+    },
+    "degradation": {
+      "mean": 17.65,
+      "std": 2.175970699446223
+    },
+    "profit": {
+      "mean": 51.270038230225516,
+      "std": 18.029301946385125
+    },
+    "invalid_penalty": {
+      "mean": 0.1,
+      "std": 1.0000000000000002
+    },
+    "departure_penalty": {
+      "mean": 11.4,
+      "std": 11.504939650586454
+    },
+    "reward": {
+      "mean": 39.77003823022553,
+      "std": 16.47442740646277
+    },
+    "target_rate": 0.42
+  },
+  "Immediate": {
+    "cash_flow": {
+      "mean": -16.978697583171805,
+      "std": 13.084373874460134
+    },
+    "degradation": {
+      "mean": 1.67,
+      "std": 1.1106008929558553
+    },
+    "profit": {
+      "mean": -18.648697583171803,
+      "std": 14.094611982255005
+    },
+    "invalid_penalty": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "departure_penalty": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "reward": {
+      "mean": -18.648697583171803,
+      "std": 14.094611982255005
+    },
+    "target_rate": 1.0
+  }
+}
