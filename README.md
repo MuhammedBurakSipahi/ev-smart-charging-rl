@@ -9,11 +9,13 @@
 
 PPO earned **USD 51.27 per day** after modeled battery wear and reached 60 kWh on **42 of 100 days**. Immediate charging cost **USD 18.65 per day** and met the target every day. The policy would be a poor fit for a driver who needs a guaranteed full battery.
 
-[Reproduce the benchmark](#quick-start) · [Mathematical model](METHODS.md) · [Daily records](results/daily.csv) · [Saved policy](ppo_ev.zip)
+[Install and run](#quick-start) · [Results](#results) · [Methods](METHODS.md) · [Download the trained PPO checkpoint](ppo_ev.zip)
 
 ## Results
 
-Each entry reports the daily mean ± sample standard deviation across 100 synthetic days. The final row counts full departures.
+PPO was trained with **seed 42**. The saved policy and the **immediate-charging baseline** were evaluated on the same **100 synthetic scenarios**, using test seeds 10000–10099. Each pair shared its initial battery level and hourly prices.
+
+Net financial profit is trading cash flow minus modeled battery wear, in USD. RL return is the sum of step rewards, which also include penalties for infeasible actions and departure shortfalls. The table reports daily mean ± sample standard deviation and the count of full departures.
 
 | Daily metric | PPO | Immediate charging |
 | --- | ---: | ---: |
@@ -27,11 +29,13 @@ Each entry reports the daily mean ± sample standard deviation across 100 synthe
 
 ![Daily distributions of net profit, battery wear cost and RL return for PPO and immediate charging](results/comparison.png)
 
+[Summary JSON](results/summary.json) · [200 daily records](results/daily.csv) · [4,800 hourly decisions](results/hourly.csv)
+
 ### What the difference means
 
 PPO can sell energy, while the baseline charges immediately until full and never sells. Both start with the same energy, but they deliver different amounts at departure. PPO finished 42 days at 60 kWh, 42 at 40 kWh, 14 at 20 kWh and two empty. Its average shortfall was **15.2 kWh**. The difference in profit therefore combines trading gains with a difference in service.
 
-The reward gives the agent a reason to leave undercharged. With one empty block in the last hour, buying 20 kWh at USD 0.80/kWh costs USD 17 including wear. Waiting incurs a 15-point penalty. Under this reward function, waiting scores two points higher. This example illustrates the incentive, without attributing every missed target to the final decision.
+Battery capacity is a **hard bound**. The 60 kWh departure target is a **soft constraint**. Each missing 20 kWh block costs 15 reward points at departure, and the episode can end below 60 kWh. With one empty block in the last hour, buying 20 kWh at USD 0.80/kWh costs USD 17 including wear. Waiting incurs a 15-point penalty. Under this reward function, waiting scores two points higher. This example illustrates the incentive, without attributing every missed target to the final decision.
 
 ![Synthetic transaction prices and end-of-hour energy for the first test day, seed 10000](result.png)
 
@@ -63,7 +67,7 @@ Repeated runs replace files in their respective output directories. The original
 
 Prices are synthetic independent draws with perfect three-hour lookahead. Trading is lossless, the EV is always connected and wear costs a fixed amount per transaction. The daily ledger assigns no acquisition cost to initial energy or residual value to final energy. These assumptions limit how far the simulated profits generalize to electricity markets.
 
-The 100 test days measure variation across scenarios for one trained policy. They cannot establish global optimality or quantify variation across training seeds. A useful next experiment would compare several training seeds with a price-aware baseline at matched departure reliability, then repeat the evaluation on historical prices with forecast errors.
+The results describe one trained policy under the specified simulation and baseline. These runs provide no guarantee of optimality and measure variation across test scenarios for one training seed. A useful next experiment would compare several training seeds with a price-aware baseline at matched departure reliability, then repeat the evaluation on historical prices with forecast errors.
 
 ## Project guide
 
